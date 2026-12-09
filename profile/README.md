@@ -24,8 +24,6 @@ QGrid (category `quantum`) is the quantum layer of Metagework: quantum compute f
 
 This repository has what you need to use Metagework from your code or your AI agent: the MCP server, examples, docs and the OpenAPI spec.
 
-**$METAGE** contract (Elysium Chain): [`0x9aa68a205954083361669187e79809b459658c14`](https://Elysiumchain.blockscout.com/token/0x9aa68a205954083361669187e79809b459658c14)
-
 | What | Address |
 |---|---|
 | Website | [metage.work](https://metage.work) |
