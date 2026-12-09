@@ -1,6 +1,5 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/metagework/Metagework/main/.github/assets/banner-dark.png">
     <img width="1280" height="720" alt="metage-x-banner" src="https://github.com/user-attachments/assets/0e01c751-c4f2-454f-80dc-ee89a2f2b617" />
   </picture>
 </p>
