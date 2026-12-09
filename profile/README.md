@@ -155,7 +155,7 @@ The spend cap is checked before any payment is asked for. Output files are serve
 
 ## Token
 
-$TGRD is the TensorGrid token. It has zero emissions: nothing is minted to pay for rewards. Its utility is tied to real compute fees. Details, tiers and status are on [metage.work/token](https://metage.work/token). The official contract address is listed above and on that page.
+$METAGEis the TensorGrid token. It has zero emissions: nothing is minted to pay for rewards. Its utility is tied to real compute fees. Details, tiers and status are on [metage.work/token](https://metage.work/token). The official contract address is listed above and on that page.
 
 | Item | Status |
 | --- | --- |
