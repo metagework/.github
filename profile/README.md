@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/metagework/Metagework/main/.github/assets/banner-dark.png">
-    <img alt="Metagework: GPU prices across clouds. AI outputs, paid per call." src="https://raw.githubusercontent.com/metagework/Metagework/main/.github/assets/banner-light.png" width="720">
+    <img width="1280" height="720" alt="metage-x-banner" src="https://github.com/user-attachments/assets/0e01c751-c4f2-454f-80dc-ee89a2f2b617" />
   </picture>
 </p>
 
