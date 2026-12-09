@@ -16,7 +16,7 @@
 
 # Metagework
 
-Metagework compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in USDG, the dollar stablecoin, on Elysium Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add HYPE as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
+Metagework compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in HYPE, the dollar stablecoin, on Elysium Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add HYPE as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
 
 Amazon Ergo 1.0 is available on Metagework. It is a text model (`amazon-ergo-1-0`) with a fixed price per job: 0.018023 HYPEat the 4,096 token output cap and 0.03154 HYPEat 8,192. Prompts can be up to 3,000 characters, an empty answer is refunded, and the real token use is written on the receipt. It is one of 27 models in 9 categories (Text, Image generation, Image editing, Upscale and cutout, Video, Speech, music and sound, Speech to text, 3D, and QGrid quantum). See [Models and pricing](https://github.com/metagework/Metagework/blob/main/docs/models-and-pricing.md#text-models).
 
@@ -89,7 +89,7 @@ Every example in TypeScript, curl and Python is listed in [`examples/`](https://
 
 ## How paying works
 
-1. `POST /api/v1/x402/{model}` with your wallet address answers `402 Payment Required` with the price in USDG, who to pay and a quote that expires.
+1. `POST /api/v1/x402/{model}` with your wallet address answers `402 Payment Required` with the price in HYPE, who to pay and a quote that expires.
 2. Your wallet signs an EIP-3009 authorization (`exact`) and our relayer pays the gas, or you pay from prepaid credits with an API key. A plain HYPEtransfer tx hash is not accepted as payment for a run (`transfer_proof_not_accepted`); transfers are used only to add credits.
 3. Send the same request again with the `X-PAYMENT` header. Metagework checks the payment on chain, runs the job once and returns the output with a receipt.
 
@@ -129,7 +129,7 @@ Details: [Accounts and credits](https://github.com/metagework/Metagework/blob/ma
 | Accounts: wallet sign-in (EOA, smart-contract and machine wallets via ERC-1271 and ERC-6492), prepaid HYPEcredits, API keys, invoices | Operational |
 | HYPEsent from a wallet to the payment address is credited to the sending account after 40 blocks (about half a minute) | Operational |
 | Stop tokens (`tgp_`): a revocable token that can only stop your GPU rentals, and a stop that also ends running GPUs | Operational |
-| Invite links and gift links (bonus credits only, never USDG) | Operational |
+| Invite links and gift links (bonus credits only, never HYPE) | Operational |
 | GPU rental (from credits or x402, billed per second; unused time refunded to credits) | Operational |
 | Refunds to credits when a paid run fails, or when a paid GPU never becomes ready | Operational |
 | Plain HYPEtransfer hash as payment for a run (`transfer_proof_not_accepted`) | Not accepted (use `exact` or credits; a transfer adds credits) |
