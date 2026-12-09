@@ -19,7 +19,7 @@
 
 # TensorGrid
 
-TensorGrid compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in USDG, the dollar stablecoin, on Robinhood Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add USDG as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
+TensorGrid compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in USDG, the dollar stablecoin, on Elysium Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add USDG as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
 
 Amazon Ergo 1.0 is available on TensorGrid. It is a text model (`amazon-ergo-1-0`) with a fixed price per job: 0.018023 USDG at the 4,096 token output cap and 0.03154 USDG at 8,192. Prompts can be up to 3,000 characters, an empty answer is refunded, and the real token use is written on the receipt. It is one of 27 models in 9 categories (Text, Image generation, Image editing, Upscale and cutout, Video, Speech, music and sound, Speech to text, 3D, and QGrid quantum). See [Models and pricing](https://github.com/metagework/tensorgrid/blob/main/docs/models-and-pricing.md#text-models).
 
@@ -27,7 +27,7 @@ QGrid (category `quantum`) is the quantum layer of TensorGrid: quantum compute f
 
 This repository has what you need to use TensorGrid from your code or your AI agent: the MCP server, examples, docs and the OpenAPI spec.
 
-**$TGRD** contract (Robinhood Chain): [`0x9aa68a205954083361669187e79809b459658c14`](https://robinhoodchain.blockscout.com/token/0x9aa68a205954083361669187e79809b459658c14)
+**$TGRD** contract (Elysium Chain): [`0x9aa68a205954083361669187e79809b459658c14`](https://Elysiumchain.blockscout.com/token/0x9aa68a205954083361669187e79809b459658c14)
 
 | What | Address |
 |---|---|
