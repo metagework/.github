@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img width="1280" height="720" alt="metage-x-banner" src="https://github.com/user-attachments/assets/0e01c751-c4f2-454f-80dc-ee89a2f2b617" />
+    <img width="1280" height="720" alt="metage-github-banner" src="https://github.com/user-attachments/assets/92b023cf-6585-40af-97c5-58642d007201" />
   </picture>
 </p>
 
