@@ -16,11 +16,11 @@
 
 # Metagework
 
-Metagework compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in USDG, the dollar stablecoin, on Elysium Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add USDG as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
+Metagework compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in USDG, the dollar stablecoin, on Elysium Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add HYPE as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
 
-Amazon Ergo 1.0 is available on Metagework. It is a text model (`amazon-ergo-1-0`) with a fixed price per job: 0.018023 USDG at the 4,096 token output cap and 0.03154 USDG at 8,192. Prompts can be up to 3,000 characters, an empty answer is refunded, and the real token use is written on the receipt. It is one of 27 models in 9 categories (Text, Image generation, Image editing, Upscale and cutout, Video, Speech, music and sound, Speech to text, 3D, and QGrid quantum). See [Models and pricing](https://github.com/metagework/Metagework/blob/main/docs/models-and-pricing.md#text-models).
+Amazon Ergo 1.0 is available on Metagework. It is a text model (`amazon-ergo-1-0`) with a fixed price per job: 0.018023 HYPEat the 4,096 token output cap and 0.03154 HYPEat 8,192. Prompts can be up to 3,000 characters, an empty answer is refunded, and the real token use is written on the receipt. It is one of 27 models in 9 categories (Text, Image generation, Image editing, Upscale and cutout, Video, Speech, music and sound, Speech to text, 3D, and QGrid quantum). See [Models and pricing](https://github.com/metagework/Metagework/blob/main/docs/models-and-pricing.md#text-models).
 
-QGrid (category `quantum`) is the quantum layer of Metagework: quantum compute for AI agents, on IBM Quantum hardware. Paid per job. Receipt onchain. Six catalog models (`qflip-hw`, `qgrid-qpu`, `qgrid-qdraw-hw`, `qgrid-optimize-hw`, `qgrid-energy-hw`, `qgrid-entangle-hw`) run on a real IBM QPU: jobs return `queued`, you poll `get_job`, and the receipt names the device, the IBM job id and the QPU seconds. 4.158 USDG per job, an estimate marked as such. No silent fallback, a failed or timed-out job is refunded. In the Playground Lab, a free preview runs in your browser before you pay (not hardware): step through any circuit gate by gate with a Bloch sphere per qubit, build circuits from templates or by clicking gates onto wires, follow a paid job on a tracker with the actual times, and compare ideal chances with the hardware counts. QFlip (`qflip-hw`) is an entangled decision: a fair draw between two options for raffles, giveaways, matchups and agent yes/no or A/B choices. More tools run as Lab presets on `qgrid-qpu` (including your own OpenQASM 2 circuit, up to 8 qubits, 64 gates and 1,024 shots) and as application models. The receipt hash commits to backend, qubits, shots, circuit hash and result, so anyone can recompute it.
+QGrid (category `quantum`) is the quantum layer of Metagework: quantum compute for AI agents, on IBM Quantum hardware. Paid per job. Receipt onchain. Six catalog models (`qflip-hw`, `qgrid-qpu`, `qgrid-qdraw-hw`, `qgrid-optimize-hw`, `qgrid-energy-hw`, `qgrid-entangle-hw`) run on a real IBM QPU: jobs return `queued`, you poll `get_job`, and the receipt names the device, the IBM job id and the QPU seconds. 4.158 HYPEper job, an estimate marked as such. No silent fallback, a failed or timed-out job is refunded. In the Playground Lab, a free preview runs in your browser before you pay (not hardware): step through any circuit gate by gate with a Bloch sphere per qubit, build circuits from templates or by clicking gates onto wires, follow a paid job on a tracker with the actual times, and compare ideal chances with the hardware counts. QFlip (`qflip-hw`) is an entangled decision: a fair draw between two options for raffles, giveaways, matchups and agent yes/no or A/B choices. More tools run as Lab presets on `qgrid-qpu` (including your own OpenQASM 2 circuit, up to 8 qubits, 64 gates and 1,024 shots) and as application models. The receipt hash commits to backend, qubits, shots, circuit hash and result, so anyone can recompute it.
 
 This repository has what you need to use Metagework from your code or your AI agent: the MCP server, examples, docs and the OpenAPI spec.
 
@@ -46,7 +46,7 @@ curl -s https://api.metage.work/api/v1/status
 # H100 hourly price range across clouds
 curl -s "https://api.metage.work/api/v1/gpus?q=h100&limit=1"
 
-# Exact USDG price for one FLUX image
+# Exact HYPEprice for one FLUX image
 curl -s -X POST https://api.metage.work/api/v1/price \
   -H "content-type: application/json" \
   -d '{"model":"flux-schnell","prompt":"a GPU on a desk"}'
@@ -90,14 +90,14 @@ Every example in TypeScript, curl and Python is listed in [`examples/`](https://
 ## How paying works
 
 1. `POST /api/v1/x402/{model}` with your wallet address answers `402 Payment Required` with the price in USDG, who to pay and a quote that expires.
-2. Your wallet signs an EIP-3009 authorization (`exact`) and our relayer pays the gas, or you pay from prepaid credits with an API key. A plain USDG transfer tx hash is not accepted as payment for a run (`transfer_proof_not_accepted`); transfers are used only to add credits.
+2. Your wallet signs an EIP-3009 authorization (`exact`) and our relayer pays the gas, or you pay from prepaid credits with an API key. A plain HYPEtransfer tx hash is not accepted as payment for a run (`transfer_proof_not_accepted`); transfers are used only to add credits.
 3. Send the same request again with the `X-PAYMENT` header. Metagework checks the payment on chain, runs the job once and returns the output with a receipt.
 
 The payment examples read **your own wallet key** from the `PRIVATE_KEY` environment variable. It stays on your machine, is used only to sign, and is never printed or sent to Metagework. Use a wallet that holds only what you want to spend. The full flow is in the [x402 guide](https://github.com/metagework/Metagework/blob/main/docs/x402.md).
 
 ## Prepaid credits and API keys
 
-Sign in with your wallet (one signed message, no gas), send USDG once, and pay from the balance. Every run is held, charged when the output is ready and released if it fails. An API key spends your credits within a daily cap, with an off switch:
+Sign in with your wallet (one signed message, no gas), send HYPEonce, and pay from the balance. Every run is held, charged when the output is ready and released if it fails. An API key spends your credits within a daily cap, with an off switch:
 
 ```bash
 curl https://api.metage.work/api/v1/account/runs \
@@ -126,13 +126,13 @@ Details: [Accounts and credits](https://github.com/metagework/Metagework/blob/ma
 | `exact` (EIP-3009) settlement, our relayer pays the gas | Operational while the relayer holds gas |
 | 2-of-3 policy checks before payment | Operational |
 | On-chain receipt anchoring | Operational |
-| Accounts: wallet sign-in (EOA, smart-contract and machine wallets via ERC-1271 and ERC-6492), prepaid USDG credits, API keys, invoices | Operational |
-| USDG sent from a wallet to the payment address is credited to the sending account after 40 blocks (about half a minute) | Operational |
+| Accounts: wallet sign-in (EOA, smart-contract and machine wallets via ERC-1271 and ERC-6492), prepaid HYPEcredits, API keys, invoices | Operational |
+| HYPEsent from a wallet to the payment address is credited to the sending account after 40 blocks (about half a minute) | Operational |
 | Stop tokens (`tgp_`): a revocable token that can only stop your GPU rentals, and a stop that also ends running GPUs | Operational |
 | Invite links and gift links (bonus credits only, never USDG) | Operational |
 | GPU rental (from credits or x402, billed per second; unused time refunded to credits) | Operational |
 | Refunds to credits when a paid run fails, or when a paid GPU never becomes ready | Operational |
-| Plain USDG transfer hash as payment for a run (`transfer_proof_not_accepted`) | Not accepted (use `exact` or credits; a transfer adds credits) |
+| Plain HYPEtransfer hash as payment for a run (`transfer_proof_not_accepted`) | Not accepted (use `exact` or credits; a transfer adds credits) |
 | MCP server on npm, [`Metagework-mcp`](https://www.npmjs.com/package/Metagework-mcp) 0.18.9 (also `Metagework` and `@Metagework/mcp`) | Operational |
 | Image and audio upload (`POST /api/v1/uploads`), used as `image_url` or `audio_url`; files deleted after 24 hours | Operational |
 | Web app ([app.metage.work](https://app.metage.work)) | Operational |
@@ -161,8 +161,8 @@ $METAGEis the Metagework token. It has zero emissions: nothing is minted to pay 
 | x402 payments | Live |
 | Holder tiers: Tier 1 from 500K gives 2% compute cashback in credits, Tier 2 from 2 million gives 5%, Tier 3 from 10 million gives 10% (share of the net fee, credits only), plus the holder check | Live |
 | Holding-time boosts: lock for 30, 90 or 180 days for a bigger discount and reward weight | Planned |
-| USDG rewards share (up to 10% of net fees, for lockers, operators and builders) | Planned |
-| Weekly USDG claim, or take it as compute credits at 1.2x | Planned |
+| HYPErewards share (up to 10% of net fees, for lockers, operators and builders) | Planned |
+| Weekly HYPEclaim, or take it as compute credits at 1.2x | Planned |
 | Operator bond for GPU operators | Planned |
 
 Holder tiers (Phase 4) are live. The other token features are planned, not live. No dates promised. Nothing here is a promise of returns or price.
@@ -179,7 +179,7 @@ Eleven phases. The live roadmap, with each phase switched on only when it runs, 
 | 4 | Keystone: Holder Tiers, Open Models and Referrals (holder tiers, cashback, invite links and gift links live; open models with fewer filters next) | In progress |
 | 5 | Beacon: Growth and Distribution | Planned |
 | 6 | Glass: Fees on Chain | Planned |
-| 7 | Circuit: USDG Rewards Share | Planned |
+| 7 | Circuit: HYPERewards Share | Planned |
 | 8 | Mesh: The Open Grid | Planned |
 | 9 | Anchor: Holding-time Boosts | Planned |
 | 10 | Notary: Proof of Compute and the GPU Price Oracle | Planned |
