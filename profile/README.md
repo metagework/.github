@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/metagework/tensorgrid/main/.github/assets/banner-dark.png">
-    <img alt="TensorGrid: GPU prices across clouds. AI outputs, paid per call." src="https://raw.githubusercontent.com/metagework/tensorgrid/main/.github/assets/banner-light.png" width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/metagework/Metagework/main/.github/assets/banner-dark.png">
+    <img alt="Metagework: GPU prices across clouds. AI outputs, paid per call." src="https://raw.githubusercontent.com/metagework/Metagework/main/.github/assets/banner-light.png" width="720">
   </picture>
 </p>
 
@@ -17,17 +17,17 @@
   <a href="https://x.com/metagework">X</a>
 </p>
 
-# TensorGrid
+# Metagework
 
-TensorGrid compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in USDG, the dollar stablecoin, on Elysium Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add USDG as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
+Metagework compares GPU prices across clouds, rents GPUs, and sells AI outputs (images, video, speech, text, 3D, quantum jobs) priced per output. You pay in USDG, the dollar stablecoin, on Elysium Chain (chain 4663), in one of two ways. Over the [x402](https://x402.org) HTTP payment protocol, you ask for a price, your own wallet signs the payment, and the output comes back with a receipt. That needs no account and no API key. Or you sign in with your wallet once, add USDG as prepaid credits, and call the API with an API key. Both paths run the same spend cap and checks, and both give a receipt.
 
-Amazon Ergo 1.0 is available on TensorGrid. It is a text model (`amazon-ergo-1-0`) with a fixed price per job: 0.018023 USDG at the 4,096 token output cap and 0.03154 USDG at 8,192. Prompts can be up to 3,000 characters, an empty answer is refunded, and the real token use is written on the receipt. It is one of 27 models in 9 categories (Text, Image generation, Image editing, Upscale and cutout, Video, Speech, music and sound, Speech to text, 3D, and QGrid quantum). See [Models and pricing](https://github.com/metagework/tensorgrid/blob/main/docs/models-and-pricing.md#text-models).
+Amazon Ergo 1.0 is available on Metagework. It is a text model (`amazon-ergo-1-0`) with a fixed price per job: 0.018023 USDG at the 4,096 token output cap and 0.03154 USDG at 8,192. Prompts can be up to 3,000 characters, an empty answer is refunded, and the real token use is written on the receipt. It is one of 27 models in 9 categories (Text, Image generation, Image editing, Upscale and cutout, Video, Speech, music and sound, Speech to text, 3D, and QGrid quantum). See [Models and pricing](https://github.com/metagework/Metagework/blob/main/docs/models-and-pricing.md#text-models).
 
-QGrid (category `quantum`) is the quantum layer of TensorGrid: quantum compute for AI agents, on IBM Quantum hardware. Paid per job. Receipt onchain. Six catalog models (`qflip-hw`, `qgrid-qpu`, `qgrid-qdraw-hw`, `qgrid-optimize-hw`, `qgrid-energy-hw`, `qgrid-entangle-hw`) run on a real IBM QPU: jobs return `queued`, you poll `get_job`, and the receipt names the device, the IBM job id and the QPU seconds. 4.158 USDG per job, an estimate marked as such. No silent fallback, a failed or timed-out job is refunded. In the Playground Lab, a free preview runs in your browser before you pay (not hardware): step through any circuit gate by gate with a Bloch sphere per qubit, build circuits from templates or by clicking gates onto wires, follow a paid job on a tracker with the actual times, and compare ideal chances with the hardware counts. QFlip (`qflip-hw`) is an entangled decision: a fair draw between two options for raffles, giveaways, matchups and agent yes/no or A/B choices. More tools run as Lab presets on `qgrid-qpu` (including your own OpenQASM 2 circuit, up to 8 qubits, 64 gates and 1,024 shots) and as application models. The receipt hash commits to backend, qubits, shots, circuit hash and result, so anyone can recompute it.
+QGrid (category `quantum`) is the quantum layer of Metagework: quantum compute for AI agents, on IBM Quantum hardware. Paid per job. Receipt onchain. Six catalog models (`qflip-hw`, `qgrid-qpu`, `qgrid-qdraw-hw`, `qgrid-optimize-hw`, `qgrid-energy-hw`, `qgrid-entangle-hw`) run on a real IBM QPU: jobs return `queued`, you poll `get_job`, and the receipt names the device, the IBM job id and the QPU seconds. 4.158 USDG per job, an estimate marked as such. No silent fallback, a failed or timed-out job is refunded. In the Playground Lab, a free preview runs in your browser before you pay (not hardware): step through any circuit gate by gate with a Bloch sphere per qubit, build circuits from templates or by clicking gates onto wires, follow a paid job on a tracker with the actual times, and compare ideal chances with the hardware counts. QFlip (`qflip-hw`) is an entangled decision: a fair draw between two options for raffles, giveaways, matchups and agent yes/no or A/B choices. More tools run as Lab presets on `qgrid-qpu` (including your own OpenQASM 2 circuit, up to 8 qubits, 64 gates and 1,024 shots) and as application models. The receipt hash commits to backend, qubits, shots, circuit hash and result, so anyone can recompute it.
 
-This repository has what you need to use TensorGrid from your code or your AI agent: the MCP server, examples, docs and the OpenAPI spec.
+This repository has what you need to use Metagework from your code or your AI agent: the MCP server, examples, docs and the OpenAPI spec.
 
-**$TGRD** contract (Elysium Chain): [`0x9aa68a205954083361669187e79809b459658c14`](https://Elysiumchain.blockscout.com/token/0x9aa68a205954083361669187e79809b459658c14)
+**$METAGE** contract (Elysium Chain): [`0x9aa68a205954083361669187e79809b459658c14`](https://Elysiumchain.blockscout.com/token/0x9aa68a205954083361669187e79809b459658c14)
 
 | What | Address |
 |---|---|
@@ -55,14 +55,14 @@ curl -s -X POST https://api.metage.work/api/v1/price \
   -d '{"model":"flux-schnell","prompt":"a GPU on a desk"}'
 ```
 
-## Add TensorGrid to your agent
+## Add Metagework to your agent
 
 Cursor, in `.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
-    "tensorgrid": { "url": "https://mcp.metage.work/mcp" }
+    "Metagework": { "url": "https://mcp.metage.work/mcp" }
   }
 }
 ```
@@ -70,33 +70,33 @@ Cursor, in `.cursor/mcp.json`:
 Claude Code:
 
 ```bash
-claude mcp add --transport http tensorgrid https://mcp.metage.work/mcp
+claude mcp add --transport http Metagework https://mcp.metage.work/mcp
 ```
 
-Clients that start a local server can run it from npm, no checkout needed: `npx -y tensorgrid-mcp` ([npm](https://www.npmjs.com/package/tensorgrid-mcp)), with `{ "command": "npx", "args": ["-y", "tensorgrid-mcp"] }` in the client config. Also published as `tensorgrid` and `@tensorgrid/mcp`. More: see [`mcp/`](https://github.com/metagework/tensorgrid/blob/main/mcp/) and [`examples/mcp-config/`](https://github.com/metagework/tensorgrid/blob/main/examples/mcp-config/). VS Code and more are in the [MCP guide](https://github.com/metagework/tensorgrid/blob/main/docs/mcp.md).
+Clients that start a local server can run it from npm, no checkout needed: `npx -y Metagework-mcp` ([npm](https://www.npmjs.com/package/Metagework-mcp)), with `{ "command": "npx", "args": ["-y", "Metagework-mcp"] }` in the client config. Also published as `Metagework` and `@Metagework/mcp`. More: see [`mcp/`](https://github.com/metagework/Metagework/blob/main/mcp/) and [`examples/mcp-config/`](https://github.com/metagework/Metagework/blob/main/examples/mcp-config/). VS Code and more are in the [MCP guide](https://github.com/metagework/Metagework/blob/main/docs/mcp.md).
 
 The MCP server has 29 tools, such as GPU prices, live GPU offers, the model catalog, quotes, spend checks, payments, prepaid credits, quantum random draws and auto-route. It never holds or asks for a private key: your wallet signs x402 payments, and an optional API key pays from your credits.
 
-It is listed in the official MCP Registry as `run.tensorgrid/mcp`. A skill file for agents is in [`skills/tensorgrid/SKILL.md`](skills/tensorgrid/SKILL.md), and the same text is served at [`api.metage.work/skill.md`](https://api.metage.work/skill.md).
+It is listed in the official MCP Registry as `run.Metagework/mcp`. A skill file for agents is in [`skills/Metagework/SKILL.md`](skills/Metagework/SKILL.md), and the same text is served at [`api.metage.work/skill.md`](https://api.metage.work/skill.md).
 
 ## Examples
 
 ```bash
-git clone https://github.com/metagework/tensorgrid.git && cd tensorgrid
+git clone https://github.com/metagework/Metagework.git && cd Metagework
 npm install
 npm run example:quickstart    # status, GPU prices, models, a price and a quote
 npm run example:mcp-tools     # list the hosted MCP tools and call one
 ```
 
-Every example in TypeScript, curl and Python is listed in [`examples/`](https://github.com/metagework/tensorgrid/blob/main/examples/README.md), including a payment client that signs `exact` payments.
+Every example in TypeScript, curl and Python is listed in [`examples/`](https://github.com/metagework/Metagework/blob/main/examples/README.md), including a payment client that signs `exact` payments.
 
 ## How paying works
 
 1. `POST /api/v1/x402/{model}` with your wallet address answers `402 Payment Required` with the price in USDG, who to pay and a quote that expires.
 2. Your wallet signs an EIP-3009 authorization (`exact`) and our relayer pays the gas, or you pay from prepaid credits with an API key. A plain USDG transfer tx hash is not accepted as payment for a run (`transfer_proof_not_accepted`); transfers are used only to add credits.
-3. Send the same request again with the `X-PAYMENT` header. TensorGrid checks the payment on chain, runs the job once and returns the output with a receipt.
+3. Send the same request again with the `X-PAYMENT` header. Metagework checks the payment on chain, runs the job once and returns the output with a receipt.
 
-The payment examples read **your own wallet key** from the `PRIVATE_KEY` environment variable. It stays on your machine, is used only to sign, and is never printed or sent to TensorGrid. Use a wallet that holds only what you want to spend. The full flow is in the [x402 guide](https://github.com/metagework/tensorgrid/blob/main/docs/x402.md).
+The payment examples read **your own wallet key** from the `PRIVATE_KEY` environment variable. It stays on your machine, is used only to sign, and is never printed or sent to Metagework. Use a wallet that holds only what you want to spend. The full flow is in the [x402 guide](https://github.com/metagework/Metagework/blob/main/docs/x402.md).
 
 ## Prepaid credits and API keys
 
@@ -104,12 +104,12 @@ Sign in with your wallet (one signed message, no gas), send USDG once, and pay f
 
 ```bash
 curl https://api.metage.work/api/v1/account/runs \
-  -H "authorization: Bearer $TENSORGRID_API_KEY" \
+  -H "authorization: Bearer $Metagework_API_KEY" \
   -H "content-type: application/json" \
   -d '{"model":"flux-schnell","prompt":"a red cube on a white table"}'
 ```
 
-Details: [Accounts and credits](https://github.com/metagework/tensorgrid/blob/main/docs/api-reference.md#accounts-and-credits).
+Details: [Accounts and credits](https://github.com/metagework/Metagework/blob/main/docs/api-reference.md#accounts-and-credits).
 
 ## Status
 
@@ -136,7 +136,7 @@ Details: [Accounts and credits](https://github.com/metagework/tensorgrid/blob/ma
 | GPU rental (from credits or x402, billed per second; unused time refunded to credits) | Operational |
 | Refunds to credits when a paid run fails, or when a paid GPU never becomes ready | Operational |
 | Plain USDG transfer hash as payment for a run (`transfer_proof_not_accepted`) | Not accepted (use `exact` or credits; a transfer adds credits) |
-| MCP server on npm, [`tensorgrid-mcp`](https://www.npmjs.com/package/tensorgrid-mcp) 0.18.9 (also `tensorgrid` and `@tensorgrid/mcp`) | Operational |
+| MCP server on npm, [`Metagework-mcp`](https://www.npmjs.com/package/Metagework-mcp) 0.18.9 (also `Metagework` and `@Metagework/mcp`) | Operational |
 | Image and audio upload (`POST /api/v1/uploads`), used as `image_url` or `audio_url`; files deleted after 24 hours | Operational |
 | Web app ([app.metage.work](https://app.metage.work)) | Operational |
 
@@ -146,16 +146,16 @@ The spend cap is checked before any payment is asked for. Output files are serve
 
 | Guide | Read it for |
 |---|---|
-| [API reference](https://github.com/metagework/tensorgrid/blob/main/docs/api-reference.md) | Every endpoint, errors, rate limits, idempotency, pagination |
-| [x402 payments](https://github.com/metagework/tensorgrid/blob/main/docs/x402.md) | How a wallet pays (signed `exact`), retries |
-| [MCP guide](https://github.com/metagework/tensorgrid/blob/main/docs/mcp.md) | Cursor, Claude, VS Code and other MCP clients |
-| [Models and pricing](https://github.com/metagework/tensorgrid/blob/main/docs/models-and-pricing.md) | The model catalog and how prices are set |
-| [FAQ](https://github.com/metagework/tensorgrid/blob/main/docs/faq.md) | Short answers |
+| [API reference](https://github.com/metagework/Metagework/blob/main/docs/api-reference.md) | Every endpoint, errors, rate limits, idempotency, pagination |
+| [x402 payments](https://github.com/metagework/Metagework/blob/main/docs/x402.md) | How a wallet pays (signed `exact`), retries |
+| [MCP guide](https://github.com/metagework/Metagework/blob/main/docs/mcp.md) | Cursor, Claude, VS Code and other MCP clients |
+| [Models and pricing](https://github.com/metagework/Metagework/blob/main/docs/models-and-pricing.md) | The model catalog and how prices are set |
+| [FAQ](https://github.com/metagework/Metagework/blob/main/docs/faq.md) | Short answers |
 | [OpenAPI spec](openapi/openapi.json) | The machine-readable API |
 
 ## Token
 
-$METAGEis the TensorGrid token. It has zero emissions: nothing is minted to pay for rewards. Its utility is tied to real compute fees. Details, tiers and status are on [metage.work/token](https://metage.work/token). The official contract address is listed above and on that page.
+$METAGEis the Metagework token. It has zero emissions: nothing is minted to pay for rewards. Its utility is tied to real compute fees. Details, tiers and status are on [metage.work/token](https://metage.work/token). The official contract address is listed above and on that page.
 
 | Item | Status |
 | --- | --- |
@@ -192,7 +192,7 @@ Phase 4 is in progress and later phases are planned. No dates promised. Follow [
 
 ## Security
 
-Found a security problem? Please report it privately, see [SECURITY.md](SECURITY.md). TensorGrid will never ask for your private key or seed phrase.
+Found a security problem? Please report it privately, see [SECURITY.md](SECURITY.md). Metagework will never ask for your private key or seed phrase.
 
 ## License
 
